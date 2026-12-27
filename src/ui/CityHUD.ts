@@ -15,7 +15,7 @@ export interface CrewEntry {
 }
 
 /**
- * VORIXA City's HUD (ADR-0014), in the shared glass theme: the click-to-play card, a dynamic
+ * VORIXA City's HUD (ADR-0014), in the shared clay theme: the click-to-play card, a dynamic
  * crosshair with hit markers, ammunition and weapon slots, health and armour, a direction arc
  * toward whoever is shooting, a kill feed, wave banners and the "down" card.
  */
@@ -32,16 +32,20 @@ body.rush #hud, body.rush #overlay-canvas { display: none !important; }
 #rush-hud.city [hidden] { display: none !important; }
 #rush-hud.city .card {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: auto; text-align: center;
-  width: min(620px, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow-y: auto; padding: 26px 28px 24px;
+  width: min(620px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow-y: auto; padding: 30px 30px 28px;
 }
-#rush-hud.city .kicker { font-family: var(--t-body); font-style: normal; font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--t-muted); margin: 0 0 4px; }
+#rush-hud.city .kicker { font-family: var(--t-body); font-style: normal; font-size: 15px; font-weight: 600; color: var(--t-muted); margin: 0 0 6px; }
 #rush-hud.city h1 { margin: 0; font-size: clamp(44px, 8vw, 76px); line-height: 0.9; text-transform: uppercase; }
 #rush-hud.city h1 span { color: var(--t-accent); }
 #rush-hud.city .lede { margin: 12px auto 16px; max-width: 48ch; font-size: 15px; line-height: 1.5; opacity: 0.9; }
 #rush-hud.city .keys { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 16px; text-align: left; margin: 0 auto; max-width: 460px; }
 #rush-hud.city .keys div { display: flex; justify-content: space-between; gap: 12px; font-family: var(--t-body); font-style: normal; font-size: 14px; }
 #rush-hud.city .keys span { color: var(--t-muted); }
-#rush-hud.city .btn { font-size: 20px; padding: 11px 22px; margin-top: 18px; cursor: pointer; }
+#rush-hud.city .btn { padding: 11px 22px; margin: 18px 4px 0; cursor: pointer; }
+/* One thing at a time: the readouts wait until the start card is gone. */
+#rush-hud.city:has(> .card:not([hidden])) > :not(.card, .story) { visibility: hidden; }
+#rush-hud.city .touch-note { display: none; font-family: var(--t-body); font-size: 15px; line-height: 1.5; color: var(--t-muted); margin: 0; }
+@media (pointer: coarse) { #rush-hud.city .keys { display: none; } #rush-hud.city .touch-note { display: block; } }
 #rush-hud.city .bar { height: 6px; border-radius: 3px; margin: 18px auto 0; max-width: 320px; background: var(--t-faint); overflow: hidden; }
 #rush-hud.city .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--t-accent), var(--t-gold)); transition: width 0.2s ease-out; }
 
@@ -59,41 +63,41 @@ body.rush #hud, body.rush #overlay-canvas { display: none !important; }
 #rush-hud.city .hitmark.show { animation: city-hit 0.22s ease-out; }
 @keyframes city-hit { from { opacity: 1; transform: scale(1.25); } to { opacity: 0; transform: scale(0.9); } }
 
-#rush-hud.city .place { position: absolute; left: 20px; top: max(16px, env(safe-area-inset-top)); }
-#rush-hud.city .place b { display: block; font-size: 30px; text-transform: uppercase; }
-#rush-hud.city .place small { font-family: var(--t-body); font-style: normal; font-size: 13px; color: var(--t-muted); letter-spacing: 0.14em; text-transform: uppercase; }
+#rush-hud.city .place { position: absolute; left: 16px; top: max(16px, env(safe-area-inset-top)); padding: 12px 18px 12px; }
+#rush-hud.city .place b { display: block; font-size: 28px; line-height: 1.1; }
+#rush-hud.city .place small { font-family: var(--t-body); font-style: normal; font-size: 13px; color: var(--t-muted); }
 #rush-hud.city .wave { margin-top: 6px; font-size: 18px; }
 #rush-hud.city .wave b { font-size: 18px; display: inline; color: var(--t-gold); }
 #rush-hud.city .posts { margin-top: 4px; font-size: 15px; color: var(--t-text); }
 #rush-hud.city .posts b { font-size: 15px; display: inline; color: var(--t-gold); }
 #rush-hud.city .alarm { display: inline-block; margin-top: 8px; font-size: 14px; padding: 5px 12px; border-radius: 999px; letter-spacing: 0.08em; text-transform: uppercase;
-  background: rgba(255,194,61,0.18); color: #ffd36b; border: 1px solid rgba(255,194,61,0.55); }
-#rush-hud.city .alarm.ringing { background: rgba(255,43,60,0.25); color: #ff6b78; border-color: rgba(255,77,94,0.8); animation: city-alarm 0.5s steps(2) infinite; }
-@keyframes city-alarm { 50% { background: rgba(255,43,60,0.55); color: #fff; } }
+  background: #ffe6ad; color: #6b4300; }
+#rush-hud.city .alarm.ringing { background: #b3202b; color: #fff; animation: city-alarm 0.5s steps(2) infinite; }
+@keyframes city-alarm { 50% { background: #7d0f18; } }
 @media (prefers-reduced-motion: reduce) { #rush-hud.city .alarm.ringing { animation: none; } }
-#rush-hud.city .takedown { position: absolute; left: 50%; bottom: max(140px, calc(env(safe-area-inset-bottom) + 140px)); transform: translateX(-50%); font-size: 18px; padding: 8px 14px; border-radius: 10px; }
+#rush-hud.city .takedown { position: absolute; left: 50%; bottom: max(140px, calc(env(safe-area-inset-bottom) + 140px)); transform: translateX(-50%); font-size: 18px; padding: 10px 16px; border-radius: 18px; }
 
-#rush-hud.city .vitals { position: absolute; left: 20px; bottom: max(20px, env(safe-area-inset-bottom)); width: min(260px, 40vw); display: grid; gap: 6px; }
-#rush-hud.city .meter { height: 8px; border-radius: 4px; background: var(--t-faint); overflow: hidden; box-shadow: 0 0 0 1px var(--t-hair); }
+#rush-hud.city .vitals { position: absolute; left: 16px; bottom: max(16px, env(safe-area-inset-bottom)); width: min(260px, 40vw); display: grid; gap: 5px; padding: 12px 16px 14px; }
+#rush-hud.city .meter { height: 12px; border-radius: 6px; background: #dfe4f3; overflow: hidden; box-shadow: var(--t-dent); }
 #rush-hud.city .meter i { display: block; height: 100%; width: 100%; transition: width 0.15s ease-out; }
-#rush-hud.city .meter.hp i { background: linear-gradient(90deg, #3ddc84, #8cf2b8); }
-#rush-hud.city .meter.hp.low i { background: linear-gradient(90deg, #ff4d5e, #ff8a8a); }
-#rush-hud.city .meter.armor i { background: linear-gradient(90deg, #3f8cff, #8cc2ff); }
-#rush-hud.city .vitals small { font-family: var(--t-body); font-style: normal; font-size: 12px; color: var(--t-muted); letter-spacing: 0.12em; text-transform: uppercase; }
+#rush-hud.city .meter.hp i { background: #2f9e62; }
+#rush-hud.city .meter.hp.low i { background: #c92f3a; }
+#rush-hud.city .meter.armor i { background: #3f7be0; }
+#rush-hud.city .vitals small { font-family: var(--t-body); font-style: normal; font-size: 13px; font-weight: 600; color: var(--t-muted); }
 
-#rush-hud.city .weapon { position: absolute; right: 20px; bottom: max(20px, env(safe-area-inset-bottom)); text-align: right; }
+#rush-hud.city .weapon { position: absolute; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); text-align: right; padding: 10px 16px 14px; }
 #rush-hud.city .ammo { font-size: 46px; line-height: 1; font-variant-numeric: tabular-nums; }
 #rush-hud.city .ammo small { font-size: 22px; color: var(--t-muted); }
 #rush-hud.city .ammo.empty { color: var(--t-bad); }
-#rush-hud.city .gunname { font-size: 18px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--t-muted); }
+#rush-hud.city .gunname { font-size: 18px; color: var(--t-muted); }
 #rush-hud.city .slots { display: flex; gap: 4px; justify-content: flex-end; margin-top: 8px; }
-#rush-hud.city .slots span { font-family: var(--t-body); font-style: normal; font-size: 11px; padding: 3px 7px; border-radius: 5px; background: var(--t-faint); color: var(--t-muted); border: 1px solid var(--t-hair); }
-#rush-hud.city .slots span.on { background: var(--t-accent); color: #fff; border-color: transparent; }
-#rush-hud.city .slots span.none { opacity: 0.35; }
+#rush-hud.city .slots span { font-family: var(--t-body); font-style: normal; font-size: 12px; font-weight: 600; padding: 4px 8px; border-radius: 9px; background: rgb(var(--shade) / 0.1); color: var(--t-muted); }
+#rush-hud.city .slots span.on { background: #c23a18; color: #fff; }
+#rush-hud.city .slots span.none { opacity: 0.5; }
 #rush-hud.city .reload { position: absolute; left: 50%; top: calc(50% + 34px); transform: translateX(-50%); font-size: 16px; letter-spacing: 0.14em; text-transform: uppercase; }
 
 #rush-hud.city .feed { position: absolute; right: 20px; top: max(16px, env(safe-area-inset-top)); display: grid; gap: 4px; justify-items: end; }
-#rush-hud.city .feed div { font-size: 16px; padding: 4px 10px; border-radius: 6px; background: var(--t-glass); border: 1px solid var(--t-hair); animation: city-feed 3s ease-out forwards; }
+#rush-hud.city .feed div { font-size: 16px; padding: 4px 10px; border-radius: 12px; animation: city-feed 3s ease-out forwards; }
 #rush-hud.city .feed div.head { color: var(--t-gold); }
 @keyframes city-feed { 0% { opacity: 0; transform: translateX(12px); } 8% { opacity: 1; transform: none; } 80% { opacity: 1; } 100% { opacity: 0; } }
 
@@ -111,69 +115,78 @@ body.rush #hud, body.rush #overlay-canvas { display: none !important; }
 
 #rush-hud.city .down h1 { color: var(--t-bad); }
 #rush-hud.city .heat { margin-top: 6px; font-size: 20px; letter-spacing: 0.08em; }
-#rush-hud.city .heat span { color: rgba(255,255,255,0.18); transition: color 0.2s; }
-#rush-hud.city .heat span.on { color: var(--t-gold); text-shadow: 0 0 8px rgba(255,194,61,0.8); }
+#rush-hud.city .heat span { color: rgb(var(--shade) / 0.28); transition: color 0.2s; }
+#rush-hud.city .heat span.on { color: #c97b00; }
 #rush-hud.city .heat.flash span.on { animation: city-heat 0.5s ease-in-out 3; }
-@keyframes city-heat { 50% { color: #ff4d5e; text-shadow: 0 0 10px rgba(255,77,94,0.9); } }
+@keyframes city-heat { 50% { color: #c92f3a; } }
 #rush-hud.city .card.safehouse { left: auto; right: max(20px, 3vw); transform: translateY(-50%); width: min(440px, calc(100vw - 32px)); text-align: left; }
 #rush-hud.city .safehouse h1 { font-size: clamp(38px, 5vw, 56px); }
-#rush-hud.city .safehouse .alias { font-size: 22px; color: var(--t-accent); text-transform: uppercase; letter-spacing: 0.04em; }
-#rush-hud.city .safehouse .role { font-family: var(--t-body); font-style: normal; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--t-muted); margin-top: 2px; }
+#rush-hud.city .safehouse .alias { font-size: 22px; color: var(--t-accent); }
+#rush-hud.city .safehouse .role { font-family: var(--t-body); font-style: normal; font-size: 15px; color: var(--t-muted); margin-top: 2px; }
 #rush-hud.city .safehouse .bio { font-family: var(--t-body); font-style: normal; font-size: 15px; line-height: 1.5; margin: 12px 0; }
-#rush-hud.city .safehouse .perk { padding: 10px 12px; border-radius: 10px; background: var(--t-faint); border: 1px solid var(--t-hair); }
+#rush-hud.city .safehouse .perk { padding: 12px 16px; border-radius: 18px; background: var(--t-glass); box-shadow: var(--t-small); }
 #rush-hud.city .safehouse .perk b { display: block; font-size: 18px; color: var(--t-gold); }
 #rush-hud.city .safehouse .perk span { font-family: var(--t-body); font-style: normal; font-size: 14px; }
 #rush-hud.city .safehouse .roster { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 14px; }
-#rush-hud.city .safehouse .roster button { font-family: var(--t-display); font-style: italic; font-size: 14px; padding: 8px 4px; border-radius: 8px; cursor: pointer; text-transform: uppercase;
-  background: var(--t-glass); color: var(--t-text); border: 1px solid var(--t-hair); }
-#rush-hud.city .safehouse .roster button[aria-pressed="true"] { border-color: var(--t-accent); box-shadow: 0 0 0 1px var(--t-accent); }
-#rush-hud.city .safehouse .roster button.locked { opacity: 0.45; }
-#rush-hud.city .safehouse .roster button:focus-visible { outline: 2px solid var(--t-gold); outline-offset: 2px; }
+#rush-hud.city .safehouse .roster button { font-family: var(--t-body); font-weight: 600; font-size: 14px; min-height: 44px; padding: 8px 4px; border-radius: 14px; cursor: pointer;
+  background: var(--t-glass); color: var(--t-text); border: 0; box-shadow: var(--t-small); }
+#rush-hud.city .safehouse .roster button[aria-pressed="true"] { background: #c23a18; color: #fff; box-shadow: var(--t-pressed); }
+#rush-hud.city .safehouse .roster button.locked { opacity: 0.6; }
+#rush-hud.city .safehouse .roster button:focus-visible { outline: 3px solid #c23a18; outline-offset: 2px; }
 #rush-hud.city .safehouse .lock { font-family: var(--t-body); font-style: normal; font-size: 13px; color: var(--t-bad); margin-top: 8px; min-height: 1.2em; }
 #rush-hud.city .safehouse .row { display: flex; gap: 10px; flex-wrap: wrap; }
-#rush-hud.city .car { position: absolute; right: 20px; bottom: max(20px, env(safe-area-inset-bottom)); text-align: right; }
+#rush-hud.city .car { position: absolute; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); text-align: right; padding: 12px 18px 16px; }
 #rush-hud.city .car .kmh { font-size: 64px; line-height: 0.9; font-variant-numeric: tabular-nums; }
 #rush-hud.city .car .kmh small { font-size: 18px; color: var(--t-muted); margin-left: 4px; }
 #rush-hud.city .car .meter { width: 180px; margin: 8px 0 0 auto; }
-#rush-hud.city .car .meter i { background: linear-gradient(90deg, #ffc23d, #ffe08a); }
-#rush-hud.city .prompt { position: absolute; left: 50%; bottom: max(90px, calc(env(safe-area-inset-bottom) + 90px)); transform: translateX(-50%); font-size: 18px; padding: 8px 14px; border-radius: 10px; }
+#rush-hud.city .car .meter i { background: #d98a12; }
+#rush-hud.city .prompt { position: absolute; left: 50%; bottom: max(90px, calc(env(safe-area-inset-bottom) + 90px)); transform: translateX(-50%); font-size: 18px; padding: 10px 16px; border-radius: 18px; }
 #rush-hud.city.driving .weapon, #rush-hud.city.driving .crosshair { display: none; }
 #rush-hud.city.in-safehouse > :not(.card.safehouse) { visibility: hidden; }
-#rush-hud.city .corner { position: absolute; right: 20px; bottom: calc(max(20px, env(safe-area-inset-bottom)) + 110px); }
+#rush-hud.city .corner { position: absolute; right: 20px; bottom: calc(max(20px, env(safe-area-inset-bottom)) + 128px); }
 #rush-hud.city .chip { font-size: 13px; padding: 5px 10px; border-radius: 999px; }
 @media (max-width: 640px) { #rush-hud.city .keys { grid-template-columns: 1fr; } }
+/* With the touch pad along the bottom, the readouts move up and shrink. */
+@media (pointer: coarse) {
+  #rush-hud.city .vitals { bottom: auto; top: calc(max(16px, env(safe-area-inset-top)) + 178px); width: 148px; }
+  #rush-hud.city .weapon, #rush-hud.city .car { bottom: auto; top: calc(max(16px, env(safe-area-inset-top)) + 60px); }
+  #rush-hud.city .ammo { font-size: 32px; } #rush-hud.city .car .kmh { font-size: 40px; } #rush-hud.city .car .meter { width: 110px; }
+  #rush-hud.city .slots, #rush-hud.city .corner { display: none; }
+  #rush-hud.city .prompt, #rush-hud.city .takedown { bottom: 300px; }
+}
 @media (prefers-reduced-motion: reduce) { #rush-hud.city * { animation-duration: 0.01ms !important; } }
 `;
 
 const MARKUP = `
   <div class="vignette"></div>
-  <div class="place toon"><small>VORIXA City</small><b>Downtown</b><div class="wave">Enemies <b class="left">0</b></div><div class="posts">Outposts <b class="freed">0</b> / <span class="posts-of">5</span></div><div class="heat" role="img" aria-label="Heat: 0 stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div><div class="alarm" role="status" aria-live="assertive" hidden></div></div>
+  <div class="place plate"><small>VORIXA City</small><b>Downtown</b><div class="wave">Enemies <b class="left">0</b></div><div class="posts">Outposts <b class="freed">0</b> / <span class="posts-of">5</span></div><div class="heat" role="img" aria-label="Heat: 0 stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div><div class="alarm" role="status" aria-live="assertive" hidden></div></div>
   <div class="crosshair" aria-hidden="true"><i class="t"></i><i class="b"></i><i class="l"></i><i class="r"></i><i class="dot"></i></div>
   <div class="hitmark" aria-hidden="true"></div>
   <div class="dmg" aria-hidden="true"></div>
   <div class="reload toon" hidden>Reloading</div>
   <div class="feed" aria-live="polite"></div>
   <div class="banner toon" role="status" aria-live="polite"><b></b><small></small></div>
-  <div class="vitals">
-    <small>Health</small><div class="meter hp" role="meter" aria-label="Health"><i></i></div>
-    <small>Armour</small><div class="meter armor" role="meter" aria-label="Armour"><i></i></div>
+  <div class="vitals plate">
+    <small>Health</small><div class="meter hp" role="meter" aria-label="Health" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i></i></div>
+    <small>Armour</small><div class="meter armor" role="meter" aria-label="Armour" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i></i></div>
   </div>
-  <div class="weapon toon">
+  <div class="weapon plate">
     <div class="ammo" aria-label="Ammunition"><span class="mag">12</span> <small>/ <span class="reserve">48</span></small></div>
     <div class="gunname">Pistol</div>
     <div class="slots"></div>
   </div>
   <div class="corner"><span class="chip view">Third person <kbd>V</kbd></span></div>
-  <div class="car toon" hidden>
+  <div class="car plate" hidden>
     <div class="kmh"><span>0</span><small>km/h</small></div>
-    <div class="meter" role="meter" aria-label="Car condition"><i></i></div>
+    <div class="meter" role="meter" aria-label="Car condition" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i></i></div>
   </div>
   <div class="prompt chip" hidden>Get in <kbd>F</kbd></div>
   <div class="takedown chip" hidden><span>Takedown</span> <kbd>E</kbd></div>
   <section class="card intro" aria-labelledby="city-title">
-    <p class="kicker">VORIXA City · HEAT · Chapter 1</p>
+    <p class="kicker">Chapter 1: Heat</p>
     <h1 id="city-title">VORIXA <span>City</span></h1>
-    <p class="lede">The Choir owns this city. Your crew is taking it back, one job at a time: steal their cars, hit their stash, lose the heat, take their stars, and face Cantor. Take back their five outposts: quietly, or with everything that burns. Press H for the Safehouse and pick who you play.</p>
+    <p class="lede">The Choir owns this city. Take it back one job at a time: steal their cars, raid their stash and free all five outposts.</p>
+    <p class="touch-note">Left thumb moves, drag anywhere to look around. The buttons on the right do the rest.</p>
     <div class="keys">
       <div>Move <span>W A S D</span></div>
       <div>Look <span>Mouse</span></div>
@@ -184,8 +197,8 @@ const MARKUP = `
       <div>Sprint · Jump <span>Shift · Space</span></div>
       <div>First / third person <span>V</span></div>
       <div>Get in / out of a car <span>F</span></div>
-      <div>Silent takedown, from behind · climb a ladder <span>E</span></div>
-      <div>Glider (in the air, from a height) <span>Space</span></div>
+      <div>Takedown from behind, climb <span>E</span></div>
+      <div>Glide, from a height <span>Space</span></div>
       <div>Drive · handbrake <span>W A S D · Space</span></div>
     </div>
     <div class="bar" role="progressbar" aria-label="Loading the city" aria-valuemin="0" aria-valuemax="100"><i></i></div>
@@ -194,7 +207,7 @@ const MARKUP = `
     <button class="btn back" type="button">Arcade: Rush</button>
   </section>
   <section class="card safehouse" hidden aria-labelledby="safe-name">
-    <p class="kicker">Safehouse · choose your crew</p>
+    <p class="kicker">Safehouse: choose who you play</p>
     <h1 id="safe-name">Vex</h1>
     <div class="alias">The Spark</div>
     <div class="role">Leader</div>
@@ -257,7 +270,7 @@ export class CityHUD {
     this.q('.bar').hidden = true;
     const play = this.q<HTMLButtonElement>('.play');
     play.disabled = false;
-    play.textContent = 'Click to play';
+    play.textContent = 'Play';
     play.focus({ preventScroll: true });
   }
 
@@ -267,7 +280,7 @@ export class CityHUD {
 
   public showCard(on: boolean, resumed = false): void {
     this.q('.card.intro').hidden = !on;
-    if (on && resumed) this.q('.play').textContent = 'Click to continue';
+    if (on && resumed) this.q('.play').textContent = 'Continue';
   }
 
   public get safehouseOpen(): boolean {

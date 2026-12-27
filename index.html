@@ -82,7 +82,7 @@
       cursor: default;
     }
 
-    #viewport { position: relative; width: 100vw; height: 100vh; overflow: hidden; }
+    #viewport { position: relative; width: 100vw; height: 100dvh; overflow: hidden; }
     canvas#render-canvas { display: block; width: 100%; height: 100%; }
     canvas#overlay-canvas {
       position: absolute;
@@ -282,14 +282,18 @@
      */
     #lock-prompt {
       position: absolute;
-      left: clamp(var(--s-5), 5vw, var(--s-8));
+      left: clamp(46px, 5vw, var(--s-8));
       bottom: clamp(var(--s-6), 7vh, 84px);
-      max-width: min(34rem, 60vw);
+      max-width: min(34rem, calc(100vw - 104px));
       text-align: left;
       pointer-events: none;
       /* Own stacking context, so the ::before panel sits behind the text but above the canvas.
          Without it, z-index: -1 dropped the panel behind the WebGL view entirely. */
       isolation: isolate;
+      /* The card is light clay, so the shared tokens turn dark for everything standing on it. */
+      --n-100: #1f2547; --n-200: #1f2547; --n-300: #434c76; --n-400: #535c85; --n-500: #535c85; --n-600: #c4cbe2;
+      --n-700: transparent; --n-800: #dfe4f3; --accent: #b93513; --accent-dim: transparent; --accent-glow: transparent;
+      color: var(--n-100);
       transition:
         opacity var(--dur-mid) var(--ease-in),
         transform var(--dur-mid) var(--ease-in),
@@ -303,20 +307,17 @@
 
     /* The scrim. Large, soft, and anchored to the corner the type occupies. */
     /*
-     * A frosted panel rather than a soft corner scrim. The scrim only worked while the world was
-     * dark; over a bright daylight scene it left grey text on pale stone, well under WCAG contrast.
-     * The panel guarantees a dark ground for the type whatever the camera is looking at.
+     * A solid clay panel rather than a soft corner scrim: over a bright daylight scene the scrim
+     * left grey text on pale stone, well under WCAG contrast.
      */
     #lock-prompt::before {
       content: '';
       position: absolute;
       inset: -28px -34px;
       z-index: -1;
-      background: rgba(12, 16, 32, 0.74);
-      backdrop-filter: blur(14px) saturate(1.2);
-      -webkit-backdrop-filter: blur(14px) saturate(1.2);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 20px;
+      background: #f0f3fc;
+      border-radius: 30px;
+      box-shadow: 0 22px 40px -18px rgb(48 58 110 / 0.55), 0 4px 10px rgb(48 58 110 / 0.14), inset 0 -7px 14px rgb(48 58 110 / 0.13), inset 0 6px 10px rgb(255 255 255 / 0.95);
       pointer-events: none;
     }
 
@@ -533,8 +534,7 @@
       <div id="hud-dash" class="ready"></div>
 
       <div id="lock-prompt">
-        <div class="prompt-eyebrow">Course 01 · Time Attack</div>
-        <h1>Look where you want to <em>go</em></h1>
+                <h1>Look where you want to <em>go</em></h1>
         <p class="prompt-lede">
           Steer with your eyes. Your hands bank, brake and boost. Keyboard and mouse work too.
         </p>
@@ -550,7 +550,7 @@
           <span>Mute</span><kbd>M</kbd>
         </div>
         <div class="prompt-foot">
-          Click to play — the clock starts when you <b>move</b>
+          Click to play. The clock starts when you <b>move</b>.
         </div>
         <div class="prompt-gesture">
           <b>E</b> look to steer, hard blink to slow time · <b>G</b> open palm to run, pinch to

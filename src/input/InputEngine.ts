@@ -115,6 +115,12 @@ export class InputEngine {
     });
   }
 
+  /** Turns the view by a finger drag, which browsers report without pointer lock. */
+  public addLook(dx: number, dy: number): void {
+    this.actions.get(InputAction.LOOK_X)!.value += dx;
+    this.actions.get(InputAction.LOOK_Y)!.value += dy;
+  }
+
   /**
    * Relative axes report movement *since the last frame*, so they must be cleared once consumed.
    * Digital buttons are level-triggered and must not be.
