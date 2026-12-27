@@ -45,7 +45,7 @@ body.rush.playing #render-canvas { cursor: crosshair; }
   width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow-y: auto; padding: 26px 28px 24px;
   animation: onfoot-in 0.28s cubic-bezier(.2,.9,.3,1.1);
 }
-#rush-hud.onfoot .card .kicker { font-family: var(--t-body); font-style: normal; font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--t-muted); margin: 0 0 4px; }
+#rush-hud.onfoot .card .kicker { font-family: var(--t-body); font-style: normal; font-size: 15px; color: var(--t-muted); margin: 0 0 4px; }
 #rush-hud.onfoot .card h1 { margin: 0; font-size: clamp(44px, 8vw, 72px); line-height: 0.9; text-transform: uppercase; }
 #rush-hud.onfoot .card h1 span { color: var(--t-accent); }
 #rush-hud.onfoot .card .lede { margin: 12px auto 16px; max-width: 42ch; font-size: 15px; line-height: 1.5; color: var(--t-text); opacity: 0.9; }
@@ -84,7 +84,9 @@ body.rush.playing #render-canvas { cursor: crosshair; }
 @media (prefers-reduced-motion: reduce) {
   #rush-hud.onfoot *, #rush-hud.onfoot *::before, #rush-hud.onfoot *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
 }
+@media (pointer: coarse) { #rush-hud.onfoot .control:nth-child(-n + 2) { display: none; } }
 @media (max-width: 640px) {
+  #rush-hud.onfoot .stars { top: calc(max(18px, env(safe-area-inset-top)) + 48px); }
   #rush-hud.onfoot .controls { grid-template-columns: 1fr; }
   #rush-hud.onfoot .stats { grid-template-columns: repeat(2, 1fr); }
 }
@@ -116,7 +118,7 @@ const MARKUP = `
     <button class="chip hand" data-status="off" type="button"><span class="dot"></span>Hands <kbd>G</kbd></button>
   </div>
   <section class="card intro" aria-labelledby="onfoot-title">
-    <p class="kicker">World 1 · On Foot</p>
+    <p class="kicker">World 1, on foot</p>
     <h1 id="onfoot-title">Windmill <span>Walk</span></h1>
     <p class="lede">The road ends at the river. Park up, climb out and go the rest of the way on foot: stomp the beetles, bump the blocks, and find all three star coins.</p>
     ${CONTROLS}

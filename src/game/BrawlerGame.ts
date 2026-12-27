@@ -1,4 +1,5 @@
 import { Brawl, STAGE_ONE, STEP, rankFor, type BrawlEvent, type PlayerInput } from '../brawler/Brawler';
+import { installTouchPad } from '../ui/TouchPad';
 import { STAGE_ONE_STORY, momentForWave, type Line } from '../brawler/Story';
 import { BrawlerRenderer } from '../rendering/brawler/BrawlerRenderer';
 
@@ -106,6 +107,20 @@ export class BrawlerGame {
       this.command(e.code);
     });
     window.addEventListener('keyup', (e) => this.held.delete(e.code));
+    installTouchPad(canvas.parentElement ?? document.body, {
+      move: 'stick',
+      visible: () => true,
+      top: [
+        { label: 'Start', code: 'Enter' },
+        { label: 'Pause', code: 'KeyP' }
+      ],
+      buttons: [
+        { label: 'Punch', code: 'KeyJ', primary: true },
+        { label: 'Kick', code: 'KeyK' },
+        { label: 'Jump', code: 'Space' },
+        { label: 'Special', code: 'KeyL' }
+      ]
+    });
     window.addEventListener('blur', () => {
       this.held.clear();
       if (this.screen === 'play') this.screen = 'paused';

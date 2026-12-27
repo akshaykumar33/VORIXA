@@ -62,6 +62,7 @@ function accentOf(def: CharacterDef): string {
   return hex(best);
 }
 import { CityRenderer } from '../rendering/city/CityRenderer';
+import { installTouchPad, isTouch } from '../ui/TouchPad';
 import { CityHUD, type SlotInfo, type CrewEntry } from '../ui/CityHUD';
 import { CANTOR, CREW, PERKS, perkEffects, unlocked, type CharacterDef, type PerkEffects } from '../city/Crew';
 
@@ -230,6 +231,23 @@ export class CityGame {
     this.jobUI.onContinue = () => this.continueStory();
     this.jobUI.onRetry = () => this.retryJob();
     this.jobUI.setCash(this.cash);
+    installTouchPad(container, {
+      move: 'stick',
+      visible: () => this.playing && !this.down,
+      // A thumb travels far less than a mouse for the same turn.
+      onLook: (dx, dy) => this.input.addLook(dx * 2.4, dy * 2.4),
+      top: [{ label: 'Pause', press: () => this.release() }],
+      buttons: [
+        { label: 'Fire', code: 'KeyJ', primary: true },
+        { label: 'Aim', code: 'KeyQ' },
+        { label: 'Jump', code: 'Space' },
+        { label: 'Run', code: 'ShiftLeft' },
+        { label: 'Load', code: 'KeyR' },
+        { label: 'Swap', press: () => window.dispatchEvent(new WheelEvent('wheel', { deltaY: 1 })) },
+        { label: 'Car', code: 'KeyF' },
+        { label: 'Act', code: 'KeyE' }
+      ]
+    });
     this.hud.onPlay = () => this.capture();
     this.hud.onRespawn = () => this.respawn();
     this.hud.onBack = () => {
@@ -315,12 +333,26 @@ export class CityGame {
     }
     if (this.jobUI.storyOpen || this.jobUI.failOpen) return;
     this.started = true;
-    // Some browsers refuse pointer lock (and say so by rejecting); the game still works.
-    Promise.resolve(this.canvas.requestPointerLock?.()).catch(() => {});
-    if (!('requestPointerLock' in this.canvas)) {
+    // A finger has no pointer to lock, and iPhones do not offer it at all.
+    if (isTouch() || !('requestPointerLock' in this.canvas)) {
       this.playing = true;
       this.hud.showCard(false);
+      return;
     }
+    // Some browsers refuse pointer lock (and say so by rejecting); the game still works.
+    Promise.resolve(this.canvas.requestPointerLock()).catch(() => {});
+  }
+
+  /** Hands the pointer back so a menu can be used. Without a lock there is no event to wait for. */
+  private letGo(): void {
+    void document.exitPointerLock?.();
+    if (isTouch()) this.playing = false;
+  }
+
+  /** The touch pad's pause: what letting go of the mouse does on a desktop. */
+  private release(): void {
+    this.playing = false;
+    this.hud.showCard(true, true);
   }
 
   private select(id: WeaponId): void {
@@ -353,7 +385,7 @@ export class CityGame {
   }
 
   private async openStory(kicker: string, title: string, lines: readonly Panel[], after: () => void): Promise<void> {
-    void document.exitPointerLock?.();
+    this.letGo();
     this.playing = false;
     this.hud.showCard(false);
     this.afterStory = after;
@@ -405,7 +437,7 @@ export class CityGame {
     this.runner = null;
     this.renderer.jobView.setTarget(null);
     this.jobUI.setObjective(null);
-    void document.exitPointerLock?.();
+    this.letGo();
     this.jobUI.showFail(true, 'Job failed', reason);
     this.audio.cue('fail');
   }
@@ -562,7 +594,7 @@ export class CityGame {
   private openSafehouse(): void {
     if (!this.renderer.ready) return;
     this.browsing = CREW.findIndex((c) => c.id === this.crew.id);
-    void document.exitPointerLock?.();
+    this.letGo();
     this.playing = false;
     this.renderer.showroomOpen = true;
     this.hud.showSafehouse(true);
@@ -1331,7 +1363,7 @@ export class CityGame {
           this.down = true;
           this.downFor = 0;
           this.hud.showDown(true, `${c.kills} down · ${c.headshots} headshots · wave ${c.wave}`);
-          void document.exitPointerLock?.();
+          this.letGo();
           this.audio.cue('fail');
           break;
         case 'policeDown':

@@ -1,4 +1,5 @@
 import { AkhadaAudio } from '../audio/AkhadaAudio';
+import { installTouchPad } from '../ui/TouchPad';
 import { Cpu, DIFFICULTY } from '../fighter/Cpu';
 import { Fight, MAX_HP, STEP, blank, type FightEvent, type FightInput } from '../fighter/Fight';
 import { ROSTER, type Contender } from '../fighter/Roster';
@@ -67,6 +68,21 @@ export class AkhadaGame {
     window.addEventListener('blur', () => {
       this.held.clear();
       if (this.screen === 'fight') this.pause();
+    });
+    installTouchPad(container, {
+      move: 'stick',
+      visible: () => this.screen === 'fight',
+      top: [{ label: 'Pause', code: 'Escape' }],
+      buttons: [
+        { label: 'Punch', code: 'KeyU', primary: true },
+        { label: 'Kick', code: 'KeyJ', primary: true },
+        { label: 'Heavy', code: 'KeyI' },
+        { label: 'High', code: 'KeyK' },
+        { label: 'Blast', code: 'KeyO' },
+        { label: 'Dash', code: 'KeyL' },
+        { label: 'Own', code: 'KeyP' },
+        { label: 'Super', code: 'Semicolon' }
+      ]
     });
     this.renderer.arena.onLightning = (loud) => this.audio.thunder(loud);
   }

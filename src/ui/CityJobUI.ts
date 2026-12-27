@@ -48,7 +48,7 @@ const CSS = /* css */ `
 #rush-hud.city .objective .meta { font-family: var(--t-body); font-style: normal; font-size: 13px; color: var(--t-muted); }
 #rush-hud.city .objective .clock { color: var(--t-gold); font-variant-numeric: tabular-nums; font-weight: 700; }
 #rush-hud.city .objective .clock.low { color: var(--t-bad); }
-#rush-hud.city .cash { position: absolute; left: 20px; top: calc(max(16px, env(safe-area-inset-top)) + 118px); font-size: 24px; color: #7dffa8; text-shadow: 0 2px 10px rgba(0,0,0,0.5); font-variant-numeric: tabular-nums; }
+#rush-hud.city .cash { position: absolute; left: 24px; top: calc(max(16px, env(safe-area-inset-top)) + 162px); font-size: 24px; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.75); font-variant-numeric: tabular-nums; }
 #rush-hud.city .radar { position: absolute; left: 20px; bottom: calc(max(20px, env(safe-area-inset-bottom)) + 86px); width: 168px; height: 168px; border-radius: 50%; overflow: hidden; border: 1px solid var(--t-hair); box-shadow: var(--t-shadow); background: rgba(10,12,18,0.72); }
 #rush-hud.city .fail { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: auto; text-align: center; width: min(460px, calc(100vw - 32px)); padding: 24px; }
 #rush-hud.city .fail[hidden] { display: none; }
@@ -56,6 +56,7 @@ const CSS = /* css */ `
 #rush-hud.city .fail p { font-family: var(--t-body); font-style: normal; }
 #rush-hud.city.in-story > :not(.story) { visibility: hidden; }
 @media (max-width: 700px) { #rush-hud.city .radar { width: 120px; height: 120px; } }
+@media (pointer: coarse) { #rush-hud.city .cash { display: none; } #rush-hud.city .radar { left: auto; right: 16px; bottom: auto; top: calc(max(16px, env(safe-area-inset-top)) + 156px); width: 96px; height: 96px; } #rush-hud.city .objective { top: calc(max(14px, env(safe-area-inset-top)) + 300px); min-width: 0; } }
 `;
 
 export class CityJobUI {

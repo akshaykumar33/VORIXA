@@ -105,6 +105,9 @@ export class FightRenderer {
     this.renderer.setSize(width, height, false);
     this.post?.setSize(width, height);
     this.camera.aspect = width / height;
+    // On a phone held upright, open the lens until both fighters fit across the screen.
+    const across = Math.tan(THREE.MathUtils.degToRad(18)) * Math.max(1, 1.25 / this.camera.aspect);
+    this.camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(across));
     this.camera.updateProjectionMatrix();
     const px = height * Math.min(window.devicePixelRatio, 2);
     this.arena?.smoke.setViewHeight(px);

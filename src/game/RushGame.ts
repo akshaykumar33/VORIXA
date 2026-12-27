@@ -1,4 +1,5 @@
 import { InputEngine } from '../input/InputEngine';
+import { installTouchPad } from '../ui/TouchPad';
 import { InputAction } from '../input/ActionTypes';
 import { RushAudio } from '../audio/RushAudio';
 import { FaceTracker } from '../input/FaceTracker';
@@ -218,6 +219,17 @@ export class RushGame {
     // Any press is also the gesture browsers require before audio may play.
     const unlock = () => void this.audio.unlock();
     window.addEventListener('pointerdown', unlock);
+    installTouchPad(container, {
+      move: 'sides',
+      visible: () => this.sim.phase === 'running' && !this.paused,
+      top: [{ label: 'Pause', code: 'KeyP' }],
+      buttons: [
+        { label: 'Fire', code: 'KeyJ', primary: true },
+        { label: 'Jump', code: 'Space' },
+        { label: 'Nitro', code: 'ShiftLeft' },
+        { label: 'Item', code: 'KeyQ' }
+      ]
+    });
     window.addEventListener('keydown', unlock);
   }
 

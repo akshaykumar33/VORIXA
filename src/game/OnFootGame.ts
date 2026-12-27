@@ -1,4 +1,5 @@
 import { InputEngine } from '../input/InputEngine';
+import { installTouchPad } from '../ui/TouchPad';
 import { InputAction } from '../input/ActionTypes';
 import { FaceTracker } from '../input/FaceTracker';
 import { HandTracker } from '../input/HandTracker';
@@ -97,6 +98,15 @@ export class OnFootGame {
     });
     const unlock = () => void this.audio.unlock();
     window.addEventListener('pointerdown', unlock);
+    installTouchPad(container, {
+      move: 'sides',
+      visible: () => this.screen === 'playing',
+      top: [{ label: 'Pause', code: 'KeyP' }],
+      buttons: [
+        { label: 'Jump', code: 'Space', primary: true },
+        { label: 'Fire', code: 'KeyJ' }
+      ]
+    });
     window.addEventListener('keydown', unlock);
   }
 

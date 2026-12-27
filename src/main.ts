@@ -7,6 +7,7 @@
 // hardcoding paths into node_modules, which is more fragile than the bytes are worth.
 import '@fontsource-variable/space-grotesk';
 import '@fontsource-variable/jetbrains-mono';
+import { isTouch } from './ui/TouchPad';
 
 // Each mode is loaded only when it is played: a player in the city never downloads Rush, On Foot
 // or the parkour course, and the other way round.
@@ -69,7 +70,7 @@ async function bootstrapCity(): Promise<void> {
   const viewport = document.getElementById('viewport');
   if (!canvas || !viewport) throw new Error('Could not locate #render-canvas and #viewport.');
   const renderer = new CityRenderer();
-  renderer.initialize(canvas, new URLSearchParams(window.location.search).has('lowfx'));
+  renderer.initialize(canvas, new URLSearchParams(window.location.search).has('lowfx') || isTouch());
   const applySize = () => {
     renderer.resize(Math.max(1, canvas.clientWidth || window.innerWidth), Math.max(1, canvas.clientHeight || window.innerHeight));
   };
